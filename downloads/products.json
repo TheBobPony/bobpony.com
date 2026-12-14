@@ -319,12 +319,12 @@
         },
 			
 		"9x": {
-            "Windows 95 (4.00.950)": "https://dl.bobpony.com/windows/9x/95/Microsoft%20Windows%2095%20%284.00.950%29.zip",
-            "Windows 95B (4.00.1111.osr2)": "https://dl.bobpony.com/windows/9x/95/Microsoft%20Windows%2095B%20%284.00.1111.osr2%29.zip",
-            "Windows 95C (4.03.1216.osr2.5)": "https://dl.bobpony.com/windows/9x/95/Microsoft%20Windows%2095C%20%284.03.1216.osr2.5%29.zip",
-            "Windows 98": "https://dl.bobpony.com/windows/9x/98/fe/Microsoft%20Windows%2098%20First%20Edition.7z",
-            "Windows 98 SE (4.10.2222)": "https://dl.bobpony.com/windows/9x/98/se/Microsoft%20Windows%2098%20Second%20Edition%20%284.10.2222%29.rar",
-            "Windows Me (English)": "https://dl.bobpony.com/windows/9x/me/Windows%20Me_en.zip"
+            "Windows 95 (4.00.950)": "https://dl.bobpony.com/windows/95/Microsoft%20Windows%2095%20%284.00.950%29.zip",
+            "Windows 95B (4.00.1111.osr2)": "https://dl.bobpony.com/windows/95/Microsoft%20Windows%2095B%20%284.00.1111.osr2%29.zip",
+            "Windows 95C (4.03.1216.osr2.5)": "https://dl.bobpony.com/windows/95/Microsoft%20Windows%2095C%20%284.03.1216.osr2.5%29.zip",
+            "Windows 98": "https://dl.bobpony.com/windows/98/fe/Microsoft%20Windows%2098%20First%20Edition.7z",
+            "Windows 98 SE (4.10.2222)": "https://dl.bobpony.com/windows/98/se/Microsoft%20Windows%2098%20Second%20Edition%20%284.10.2222%29.rar",
+            "Windows Me (English)": "https://dl.bobpony.com/windows/me/Windows%20Me_en.zip"
         },
 			
 		"2000": {
@@ -381,28 +381,28 @@
         },
 	
 		"8.0": {
-            "x86": "https://dl.bobpony.com/windows/8.x/8.0/en_windows_8_x86_dvd_915417.iso",
-            "x64": "https://dl.bobpony.com/windows/8.x/8.0/en_windows_8_x64_dvd_915440.iso"
+            "x86": "https://dl.bobpony.com/windows/8.0/en_windows_8_x86_dvd_915417.iso",
+            "x64": "https://dl.bobpony.com/windows/8.0/en_windows_8_x64_dvd_915440.iso"
         },
 	
 		 "Embedded 8.0": {
-            "Industry Pro x86": "https://dl.bobpony.com/windows/8.x/8.0/embedded/en_windows_embedded_8_industry_pro_x86_dvd_1966344.iso",
-            "Industry Pro x64": "https://dl.bobpony.com/windows/8.x/8.0/embedded/en_windows_embedded_8_industry_pro_x64_dvd_1966345.iso",
-            "Industry Pro Language Packs": "https://dl.bobpony.com/windows/8.x/8.0/embedded/mu_windows_embedded_8_industry_pro_language_pack_x86_x64_dvd_1966340.iso",
-            "Image Builder for Standard x86": "https://dl.bobpony.com/windows/8.x/8.0/embedded/en_windows_embedded_8_standard_image_builder_wizard_x86_dvd_1791542.iso",
-            "Image Builder for Standard x64": "https://dl.bobpony.com/windows/8.x/8.0/embedded/en_windows_embedded_8_standard_image_builder_wizard_x64_dvd_1791545.iso"
+            "Industry Pro x86": "https://dl.bobpony.com/windows/8.0/embedded/en_windows_embedded_8_industry_pro_x86_dvd_1966344.iso",
+            "Industry Pro x64": "https://dl.bobpony.com/windows/8.0/embedded/en_windows_embedded_8_industry_pro_x64_dvd_1966345.iso",
+            "Industry Pro Language Packs": "https://dl.bobpony.com/windows/8.0/embedded/mu_windows_embedded_8_industry_pro_language_pack_x86_x64_dvd_1966340.iso",
+            "Image Builder for Standard x86": "https://dl.bobpony.com/windows/8.0/embedded/en_windows_embedded_8_standard_image_builder_wizard_x86_dvd_1791542.iso",
+            "Image Builder for Standard x64": "https://dl.bobpony.com/windows/8.0/embedded/en_windows_embedded_8_standard_image_builder_wizard_x64_dvd_1791545.iso"
         },
 	
 		"8.1": {
-            "x86": "https://dl.bobpony.com/windows/8.x/8.1/en_windows_8.1_with_update_x86_dvd_6051550.iso",
-            "x64": "https://dl.bobpony.com/windows/8.x/8.1/en_windows_8.1_with_update_x64_dvd_6051480.iso",
-            "x86 N": "https://dl.bobpony.com/windows/8.x/8.1/en_windows_8.1_n_with_update_x86_dvd_6051704.7z",
-            "x64 N": "https://dl.bobpony.com/windows/8.x/8.1/en_windows_8.1_with_update_x64_dvd_6051480.iso",
-            "x86 with Bing": "https://dl.bobpony.com/windows/8.x/8.1/Windows%208.1%20with%20Bing%2032%20bit.7z",
-            "x64 with Bing": "https://dl.bobpony.com/windows/8.x/8.1/Windows%208.1%20with%20Bing%2064%20bit.7z",
-            "Enterprise x86": "https://dl.bobpony.com/windows/8.x/8.1/en_windows_8.1_enterprise_with_update_x86_dvd_6050710.7z",
-            "Enterprise x64": "https://dl.bobpony.com/windows/8.x/8.1/en_windows_8.1_enterprise_with_update_x64_dvd_6054382.iso",
-            "Language Pack x64": "https://dl.bobpony.com/windows/8.x/8.1/mu_windows_8.1_language_pack_with_update_x64_dvd_6066963.iso"
+            "x86": "https://dl.bobpony.com/windows/8.1/en_windows_8.1_with_update_x86_dvd_6051550.iso",
+            "x64": "https://dl.bobpony.com/windows/8.1/en_windows_8.1_with_update_x64_dvd_6051480.iso",
+            "x86 N": "https://dl.bobpony.com/windows/8.1/en_windows_8.1_n_with_update_x86_dvd_6051704.7z",
+            "x64 N": "https://dl.bobpony.com/windows/8.1/en_windows_8.1_with_update_x64_dvd_6051480.iso",
+            "x86 with Bing": "https://dl.bobpony.com/windows/8.1/Windows%208.1%20with%20Bing%2032%20bit.7z",
+            "x64 with Bing": "https://dl.bobpony.com/windows/8.1/Windows%208.1%20with%20Bing%2064%20bit.7z",
+            "Enterprise x86": "https://dl.bobpony.com/windows/8.1/en_windows_8.1_enterprise_with_update_x86_dvd_6050710.7z",
+            "Enterprise x64": "https://dl.bobpony.com/windows/8.1/en_windows_8.1_enterprise_with_update_x64_dvd_6054382.iso",
+            "Language Pack x64": "https://dl.bobpony.com/windows/8.1/mu_windows_8.1_language_pack_with_update_x64_dvd_6066963.iso"
         },
 	
 		"10": {

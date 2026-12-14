@@ -5,7 +5,9 @@
   <!-- Resources -->
 	<link rel="stylesheet" href="/css/pico.blue.min.css">
 	<link rel="stylesheet" href="/css/all.min.css">
-	<title>{% if page.title %}{{ page.title }} - Bob Pony{% else %}Bob Pony{% endif %}</title>
+	{% if page.layout == "vm" %}<link rel="stylesheet" href="{{ '/css/vm.css' | relative_url }}">
+	{% endif %}{% for css in page.stylesheets %}<link rel="stylesheet" href="{{ css | relative_url }}">
+	{% endfor %}<title>{% if page.title %}{{ page.title }} - Bob Pony{% else %}Bob Pony{% endif %}</title>
 {% include head.html %}
 </head>
 

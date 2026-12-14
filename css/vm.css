@@ -1,0 +1,256 @@
+/* Pico CSS (css/pico.min.css) does the main styling; these are only the extras. */
+
+.grid { margin-bottom: var(--pico-spacing); }
+
+.grid a[role="button"] { padding-block: 1.5rem; }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: var(--pico-spacing); }
+
+.toolbar button { width: auto; margin: 0; padding: 0.4rem 0.9rem; font-size: 0.9rem; }
+
+#screen_container {
+    display: inline-block;
+    background: #000;
+    min-width: 640px;
+    min-height: 480px;
+}
+
+#screen_container canvas { display: block; }
+
+.hidden { display: none; }
+
+/* Spacing goes on the wrapper so overlays line up with the screen's bottom edge. */
+.screen_wrap { margin-bottom: var(--pico-spacing); }
+
+
+#details_panel { margin-top: 0; }
+
+#details_panel h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+
+#details_panel td:last-child { text-align: right; font-family: var(--pico-font-family-monospace); word-break: break-all; }
+
+#screen_container.scaled { min-width: 0; min-height: 0; }
+
+/* Scale the text-mode layer from its top-left corner, as v86's own stylesheet does. */
+#screen_container > div { transform-origin: top left; }
+
+/* A little room between Font Awesome icons and their labels. */
+.fa-solid, .fa-brands { margin-right: 0.15em; }
+
+/* "Scale screen to fit" and "Show technical details" switches side by side (they wrap on narrow screens). */
+.switches { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-bottom: var(--pico-spacing); }
+.switches label { margin: 0; }
+
+/* Play button and its caption, centered over the emulator screen until the machine is started. */
+.screen_wrap { position: relative; display: inline-block; }
+
+.play_overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    text-align: center;
+    padding: 1rem;
+}
+
+.play_overlay p { margin: 0; color: #fff; }
+
+.play_overlay button {
+    width: 96px;
+    height: 96px;
+    margin: 0;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 2.5rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+    transition: transform 0.15s ease;
+}
+
+.play_overlay .fa-play { margin: 0 0 0 0.2em; } /* nudge right so the triangle looks centered */
+
+.play_overlay button:hover { transform: scale(1.08); }
+
+
+/* While loading, the play button shows a spinner and shouldn't look clickable. */
+.play_overlay button:disabled { opacity: 1; cursor: progress; transform: none; }
+.play_overlay .fa-circle-notch { margin: 0; }
+
+/* Error state: red circle with a warning icon, message underneath. */
+.play_overlay.error button { background: #c62828; border-color: #c62828; cursor: default; }
+.play_overlay .fa-triangle-exclamation { margin: 0 0 0.1em; }
+.play_overlay p { max-width: 36rem; overflow-wrap: anywhere; }
+
+/* ---- Overlay on small screens ----
+   While the overlay is up (nothing running yet), the black screen is a 4:3 box that shrinks
+   to fit the page instead of a fixed 640x480, and the button and text scale with it. */
+.screen_wrap:has(.play_overlay) {
+    display: block;
+    width: min(640px, 100%);
+    margin-bottom: var(--pico-spacing);
+}
+
+.screen_wrap:has(.play_overlay) #screen_container {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+    margin-bottom: 0;
+    overflow: hidden;
+}
+
+.play_overlay { gap: clamp(0.5rem, 2.5vw, 1rem); }
+
+.play_overlay button {
+    width: clamp(56px, 15vw, 96px);
+    height: clamp(56px, 15vw, 96px);
+    font-size: clamp(1.5rem, 6vw, 2.5rem);
+    flex-shrink: 0;
+}
+
+.play_overlay p { font-size: clamp(0.8rem, 3.2vw, 1rem); line-height: 1.35; }
+
+
+/* Click the running screen to capture the mouse. */
+#screen_container { cursor: pointer; }
+
+/* Fullscreen: just the screen on black. emulator.js scales it up to fill the display
+   and centers it with margins (v86 sizes the text layer itself, so flex centering can't be used). */
+#screen_container:fullscreen {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    background: #000;
+    cursor: default;
+}
+
+/* Text mode: size the text layer to its contents so it can be measured and centered. */
+#screen_container:fullscreen > div { width: max-content; }
+
+/* ---- Wide screens (a 1600x900 display and up): technical details move to a small column on the right ---- */
+@media (min-width: 1440px) {
+    .stage {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 300px;
+        gap: 1.5rem;
+        align-items: start;
+    }
+
+    /* Details switched off: the screen gets the full width. */
+    .stage:has(#details_panel.hidden) { grid-template-columns: minmax(0, 1fr); }
+
+    .stage_side { position: sticky; top: 1rem; }
+
+    #details_panel {
+        padding: 0.75rem 1rem;
+        font-size: 0.8rem;
+        margin-bottom: 0;
+    }
+
+    #details_panel h3 { font-size: 0.9rem; margin: 0.75rem 0 0.25rem; }
+    #details_panel h3:first-child { margin-top: 0; }
+    #details_panel table { margin-bottom: 0.25rem; font-size: inherit; }
+    #details_panel td { padding: 0.2rem 0.4rem; }
+}
+
+/* The guest's screen is too wide to share the row: details go below it (set by emulator.js). */
+@media (min-width: 1440px) {
+    .stage.stacked { display: block; }
+    .stage.stacked .stage_side { position: static; max-width: 640px; }
+}
+
+/* Keyboard button: narrow screens, and touch-screen phones/tablets (so a phone turned sideways keeps it). */
+.mobile_only { display: none; }
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
+    .toolbar .mobile_only { display: inline-block; }
+}
+
+/* The invisible text box behind the Keyboard button. Fixed so focusing it doesn't scroll the page;
+   16px text stops iOS from zooming in when it gets focus. */
+.phone_keyboard {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    opacity: 0;
+    resize: none;
+    overflow: hidden;
+    font-size: 16px;
+    z-index: -1;
+}
+
+/* ---- Full screen fallback (Safari on iPhone can't make the screen element fullscreen) ----
+   The page covers the whole window: the VM buttons stay on top, with an "Exit full screen"
+   button, and the screen fills the rest (scaled and centered by emulator.js). */
+.exit_fullscreen { display: none; }
+
+html.page_fullscreen, body.page_fullscreen { overflow: hidden; }
+
+body.page_fullscreen main.container {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    max-width: none;
+    width: auto;
+    margin: 0;
+    padding: max(0.5rem, env(safe-area-inset-top)) max(0.5rem, env(safe-area-inset-right))
+        max(0.5rem, env(safe-area-inset-bottom)) max(0.5rem, env(safe-area-inset-left));
+    display: flex;
+    flex-direction: column;
+    background: #000;
+}
+
+/* Only the buttons and the screen are shown. */
+body.page_fullscreen main.container > :not(.toolbar):not(.stage),
+body.page_fullscreen .stage_side,
+body.page_fullscreen #btn_fullscreen { display: none; }
+
+body.page_fullscreen .toolbar { flex: none; margin-bottom: 0.5rem; }
+body.page_fullscreen .toolbar .exit_fullscreen { display: inline-block; }
+
+body.page_fullscreen .stage,
+body.page_fullscreen .stage.stacked {
+    display: block;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+body.page_fullscreen .stage_main,
+body.page_fullscreen .screen_wrap {
+    display: block;
+    height: 100%;
+    margin: 0;
+}
+
+body.page_fullscreen #screen_container {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    background: #000;
+}
+
+body.page_fullscreen #screen_container > div { width: max-content; }
+
+/* Memory warning under the play button on phones and tablets. */
+.play_overlay .overlay_note {
+    max-width: 30rem;
+    font-size: clamp(0.65rem, 2.6vw, 0.85rem);
+    color: #ffd180;
+}

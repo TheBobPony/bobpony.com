@@ -1,0 +1,126 @@
+---
+layout: default
+stylesheets:
+  - /css/vm.css
+---
+<main>
+    <a href="{{ '/vmtestdrive/' | relative_url }}"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back</a>
+    <h1>{{ page.title }}</h1>
+
+    <div class="toolbar">
+        <button type="button" id="btn_exit_fullscreen" class="exit_fullscreen"><i class="fa-solid fa-compress" aria-hidden="true"></i> Exit full screen</button>
+        <button type="button" id="btn_ctrlaltdel" class="secondary vm_control" disabled><i class="fa-solid fa-keyboard" aria-hidden="true"></i> Ctrl+Alt+Del</button>
+        <button type="button" id="btn_fullscreen" class="secondary vm_control" disabled><i class="fa-solid fa-expand" aria-hidden="true"></i> Fullscreen</button>
+        <button type="button" id="btn_pause" class="secondary vm_control" disabled><i class="fa-solid fa-pause" aria-hidden="true"></i> Pause</button>
+        <button type="button" id="btn_reset" class="secondary vm_control" disabled><i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Reset</button>
+        <button type="button" id="btn_cdrom" class="secondary vm_control" disabled><i class="fa-solid fa-compact-disc" aria-hidden="true"></i> Insert CD/DVD</button>
+        <button type="button" id="btn_floppy" class="secondary vm_control" disabled><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Insert floppy</button>
+        <button type="button" id="btn_keyboard" class="secondary vm_control mobile_only" disabled><i class="fa-solid fa-keyboard" aria-hidden="true"></i> Keyboard</button>
+        <textarea id="phone_keyboard" class="phone_keyboard" aria-label="Type into the virtual machine" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+        <input type="file" id="file_cdrom" accept=".iso,.img,.bin" hidden>
+        <input type="file" id="file_floppy" accept=".img,.ima,.flp,.vfd" hidden>
+    </div>
+
+    <div class="switches">
+        <label>
+            <input type="checkbox" id="chk_scale" class="vm_control" disabled role="switch">
+            Scale screen to fit
+        </label>
+        <label>
+            <input type="checkbox" id="chk_details" class="vm_control" disabled role="switch" aria-controls="details_panel">
+            Show technical details
+        </label>
+        <label>
+            <input type="checkbox" id="chk_messages" class="vm_control" disabled role="switch">
+            Show status messages
+        </label>
+    </div>
+
+    <div class="stage">
+        <div class="stage_main">
+            <div class="screen_wrap">
+                <div id="screen_container">
+                    <div style="white-space: pre; font: 14px monospace; line-height: 14px"></div>
+                    <canvas style="display: none"></canvas>
+                </div>
+                <div id="play_overlay" class="play_overlay">
+                    <button type="button" id="btn_play" aria-label="Start {{ page.title }}">
+                        <i class="fa-solid fa-play" aria-hidden="true"></i>
+                    </button>
+                    <p>Press play to start {{ page.title }}.</p>
+                </div>
+            </div>
+        </div>
+
+        <section class="stage_side">
+            <article id="details_panel" class="hidden">
+                <h3>Emulator</h3>
+                <table>
+                    <tbody>
+                        <tr><td>Running time</td><td id="info_uptime">0s</td></tr>
+                        <tr><td>Speed</td><td><span id="info_speed">0</span> MIPS</td></tr>
+                        <tr><td>Average speed</td><td><span id="info_avg_speed">0</span> MIPS</td></tr>
+                        <tr><td>Memory</td><td id="info_memory">-</td></tr>
+                    </tbody>
+                </table>
+                <h3>IDE hard drive</h3>
+                <table>
+                    <tbody>
+                        <tr><td>Image</td><td id="info_ide_image">-</td></tr>
+                        <tr><td>Image size</td><td id="info_ide_size">-</td></tr>
+                        <tr><td>Status</td><td id="info_ide_status">Idle</td></tr>
+                        <tr><td>Sectors read</td><td id="info_ide_sectors_read">0</td></tr>
+                        <tr><td>Bytes read</td><td id="info_ide_bytes_read">0</td></tr>
+                        <tr><td>Sectors written</td><td id="info_ide_sectors_written">0</td></tr>
+                        <tr><td>Bytes written</td><td id="info_ide_bytes_written">0</td></tr>
+                    </tbody>
+                </table>
+                <div id="info_cdrom" class="hidden">
+                    <h3>IDE CD-ROM</h3>
+                    <table>
+                        <tbody>
+                            <tr><td>Image</td><td id="info_cd_image">-</td></tr>
+                            <tr><td>Image size</td><td id="info_cd_size">-</td></tr>
+                            <tr><td>Sectors read</td><td id="info_cd_sectors_read">0</td></tr>
+                            <tr><td>Bytes read</td><td id="info_cd_bytes_read">0</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div id="info_floppy" class="hidden">
+                    <h3>Floppy</h3>
+                    <table>
+                        <tbody>
+                            <tr><td>Drive</td><td>A: (fda)</td></tr>
+                            <tr><td>Image</td><td id="info_fd_image">-</td></tr>
+                            <tr><td>Image size</td><td id="info_fd_size">-</td></tr>
+                            <tr><td>Format</td><td id="info_fd_format">-</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <h3>VGA</h3>
+                <table>
+                    <tbody>
+                        <tr><td>Mode</td><td id="info_vga_mode">-</td></tr>
+                        <tr><td>Resolution</td><td id="info_vga_res">-</td></tr>
+                        <tr><td>Video memory</td><td id="info_vga_mem">-</td></tr>
+                        <tr><td>Mouse enabled by OS</td><td id="info_mouse">No</td></tr>
+                    </tbody>
+                </table>
+            </article>
+        </section>
+    </div>
+
+    <p><small>Powered by <a href="https://github.com/copy/v86" target="_blank" rel="noopener noreferrer">v86</a>.</small></p>
+</main>
+
+<script>
+window.OS_CONFIG = {
+    name: {{ page.title | jsonify }},
+    image: {{ page.vm_image | jsonify }},
+    memoryMB: {{ page.vm_memory_mb }},
+    acpi: {{ page.vm_acpi }}{% if page.vm_no_auto_zoom %},
+    noAutoZoom: true{% endif %}
+};
+</script>
+<script src="{{ '/vmtestdrive/v86/libv86.js' | relative_url }}"></script>
+<script src="{{ '/vmtestdrive/emulator.js' | relative_url }}"></script>

@@ -45,3 +45,8 @@ Temporary Items
 .nfs*
 .Trash-*
 *.bak
+
+# Misc
+__pycache__/
+*.img
+*.iso
